@@ -1,30 +1,38 @@
 # backend containerfile
-FROM node:20-alpine
+from node:20-alpine
 
-WORKDIR /app
-
-
-# install dependencies for userservice
-COPY userservice/package*.json ./userservice/
-RUN cd userservice && npm install --omit=dev
+workdir /app
 
 
-# install dependencies for orderservice
-COPY orderservice/package*.json ./orderservice/
-RUN cd orderservice && npm install --omit=dev
 
 
-# copy backend source files
-COPY . .
+# install userservice
+copy userservice/package*.json ./userservice/
+ run cd userservice && npm install --omit=dev
 
 
-# make start script executable
-RUN chmod +x ./start.sh
+
+# install orderservice
+copy orderservice/package*.json ./orderservice/
+run cd orderservice && npm install --omit=dev
 
 
-# expose microservices ports
-EXPOSE 5001
-EXPOSE 5002
 
 
-CMD ["./start.sh"]
+
+# copy files
+copy . .
+
+
+
+run chmod +x ./start.sh
+
+
+
+
+expose 5001
+ expose 5002
+
+
+
+cmd ["./start.sh"]
