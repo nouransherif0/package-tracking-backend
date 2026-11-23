@@ -18,6 +18,8 @@ db.query("select 1")
   .catch((err) => console.log("database error:", err.message)) ;
 
 
-app.listen(process.env.PORT, () => {
-    console.log("userservice running on port " + process.env.PORT) ;
+const port = process.env.PORT || 5001 ;
+
+app.listen(port, () => {
+    console.log("userservice running on port " + port) ;
 })
