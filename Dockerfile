@@ -3,36 +3,17 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-
-
-
 # install userservice
 COPY userservice/package*.json ./userservice/
  RUN cd userservice && npm install --omit=dev
-
-
-
 # install orderservice
 COPY orderservice/package*.json ./orderservice/
 RUN cd orderservice && npm install --omit=dev
 
-
-
-
-
 # copy files
 COPY . .
 
-
-
 RUN chmod +x ./start.sh
-
-
-
-
 EXPOSE 5001
  EXPOSE 5002
-
-
-
 CMD ["./start.sh"]

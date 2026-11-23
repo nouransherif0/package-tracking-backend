@@ -1,4 +1,4 @@
-# database dockerfile
+# db containerfile
 FROM postgres:16-alpine
 
 
