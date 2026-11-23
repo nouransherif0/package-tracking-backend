@@ -1,21 +1,21 @@
 # database containerfile
-from postgres:16-alpine
+FROM postgres:16-alpine
 
 
 
 # default env variables
-env POSTGRES_DB=packagetracking
- env POSTGRES_USER=postgres
-env POSTGRES_PASSWORD=postgres
+ENV POSTGRES_DB=packagetracking
+ ENV POSTGRES_USER=postgres
+ENV POSTGRES_PASSWORD=postgres
 
 
 
 
 
 # copy init sql into entrypoint
-copy init.sql /docker-entrypoint-initdb.d/01_init.sql
+COPY init.sql /docker-entrypoint-initdb.d/01_init.sql
 
 
 
 
-expose 5432
+EXPOSE 5432

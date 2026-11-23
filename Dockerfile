@@ -1,38 +1,38 @@
 # backend dockerfile
-from node:20-alpine
+FROM node:20-alpine
 
-workdir /app
+WORKDIR /app
 
 
 
 
 # install userservice
-copy userservice/package*.json ./userservice/
- run cd userservice && npm install --omit=dev
+COPY userservice/package*.json ./userservice/
+ RUN cd userservice && npm install --omit=dev
 
 
 
 # install orderservice
-copy orderservice/package*.json ./orderservice/
-run cd orderservice && npm install --omit=dev
+COPY orderservice/package*.json ./orderservice/
+RUN cd orderservice && npm install --omit=dev
 
 
 
 
 
 # copy files
-copy . .
+COPY . .
 
 
 
-run chmod +x ./start.sh
+RUN chmod +x ./start.sh
 
 
 
 
-expose 5001
- expose 5002
+EXPOSE 5001
+ EXPOSE 5002
 
 
 
-cmd ["./start.sh"]
+CMD ["./start.sh"]
